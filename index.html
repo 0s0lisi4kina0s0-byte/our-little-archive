@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Little Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Caveat:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #140f0c;
+      --paper-base: #d8cdb8;
+      --paper-deep: #c5b69d;
+      --paper-edge: #a7957a;
+      --ink: #241b15;
+      --ink-soft: #59493d;
+      --wine: #6b1d28;
+      --wine-soft: #8c2d3b;
+      --gold: #b89456;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-dark);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* ==================== ЭКРАН 1: СТОЛ ==================== */
+    #desk-scene {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #140f0c;
+      transition: opacity 0.7s ease, transform 0.9s ease;
+      z-index: 30;
+    }
+    #desk-scene.hidden-scene {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.06);
+    }
+
+    .desk-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .desk-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.86) contrast(1.06) saturate(0.95);
+      transform-origin: center center;
+      animation: subtleBreath 14s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes subtleBreath {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.035) translate3d(-0.6%, -0.5%, 0); }
+    }
+
+    .desk-lighting {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 24% 20%, rgba(255, 224, 178, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 50%, transparent 48%, rgba(10, 7, 5, 0.68) 100%);
+    }
+
+    .candle-glow {
+      position: absolute;
+      top: 6%;
+      left: 34%;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 198, 125, 0.18), transparent 70%);
+      pointer-events: none;
+      animation: candleFlicker 4.2s ease-in-out infinite;
+      mix-blend-mode: screen;
+    }
+
+    @keyframes candleFlicker {
+      0%, 100% { opacity: 0.55; transform: scale(0.96); }
+      35% { opacity: 0.9; transform: scale(1.05); }
+      70% { opacity: 0.65; transform: scale(0.99); }
+    }
+
+    .hotspot {
+      position: absolute;
+      cursor: pointer;
+      z-index: 12;
+      border-radius: 14px;
+      transition: box-shadow 0.35s ease, transform 0.35s ease;
+      background: transparent;
+      border: none;
+    }
+
+    .hotspot-notebook {
+      left: 27.6%;
+      top: 14.5%;
+      width: 27.2%;
+      height: 72.5%;
+      transform: rotate(-1.6deg);
+      border-radius: 8px;
+      backdrop-filter: none;
+    }
+    .hotspot-notebook:hover {
+      background: radial-gradient(circle at 50% 50%, rgba(255, 232, 200, 0.08), rgba(0, 0, 0, 0.06));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(235, 196, 140, 0.25);
+      transform: rotate(-1.6deg) scale(1.045) translateY(-8px);
+    }
+
+    .hotspot-envelope {
+      left: 57.6%;
+      top: 42.2%;
+      width: 20.6%;
+      height: 35.2%;
+      transform: rotate(35.2deg);
+      border-radius: 6px;
+    }
+    .hotspot-envelope:hover {
+      background: radial-gradient(circle at 50% 50%, rgba(255, 232, 200, 0.09), rgba(0, 0, 0, 0.06));
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(235, 196, 140, 0.28);
+      transform: rotate(35.2deg) scale(1.055) translateY(-7px);
+    }
+
+    .hotspot-label {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(20, 14, 11, 0.78);
+      color: #eadcc4;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      white-space: nowrap;
+      border: 1px solid rgba(214, 165, 165, 0.22);
+    }
+    .hotspot:hover .hotspot-label { opacity: 1; }
+
+    /* Эффект капли на воде (рябь/кольца) при клике */
+    .ripple-ring {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.1);
+      border: 2px solid rgba(235, 214, 186, 0.75);
+      box-shadow: 0 0 18px rgba(235, 214, 186, 0.35), inset 0 0 12px rgba(235, 214, 186, 0.25);
+      z-index: 90;
+      animation: waterRipple 0.9s cubic-bezier(0.16, 0.84, 0.32, 1) forwards;
+    }
+    .ripple-ring.second {
+      border-width: 1.5px;
+      border-color: rgba(214, 165, 165, 0.65);
+      animation-delay: 0.14s;
+      animation-duration: 1.05s;
+    }
+    @keyframes waterRipple {
+      0% {
+        width: 24px;
+        height: 24px;
+        opacity: 0.95;
+        transform
